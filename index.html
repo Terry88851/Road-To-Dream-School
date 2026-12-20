@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Road to Dream School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#5d5852,#a59e95);--rule:light-dark(#d4cfc8,#3a3531);--brick:#c8371e;--due:light-dark(#fbe3dd,#3d1d16);--school:light-dark(#e6e9ef,#232a33);--prep:light-dark(#e3efe4,#1e2b20);--fixed:light-dark(#eeeae4,#2b2723);--ok:light-dark(#2f7a3a,#7cc488)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;margin-right:auto}
+#status{font-size:13px;color:var(--mute)}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+nav button{flex:0 0 auto;border:1px solid var(--rule);background:transparent;padding:6px 14px;min-height:40px;white-space:nowrap}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:24px 0 80px}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 10px}
+h3{margin:0 0 4px;font-size:17px}
+p{margin:0 0 10px;max-width:72ch}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--rule);padding:14px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat div{background:var(--panel);border:1px solid var(--rule);padding:12px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat .r b{color:var(--brick)}
+.btn{border:1px solid var(--ink);background:transparent;padding:6px 14px;min-height:38px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.danger{border-color:var(--brick);color:var(--brick)}
+.btn.sm{min-height:30px;padding:2px 10px;font-size:14px}
+.add{border:1px dashed var(--mute);background:transparent;color:var(--mute);padding:6px 12px;width:100%;margin-top:6px;text-align:left}
+.b{display:grid;grid-template-columns:auto 5.4em 1fr;gap:8px;align-items:start;padding:7px 8px;margin-top:4px;font-size:14px;line-height:1.35;cursor:pointer}
+.b time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.b.done span{text-decoration:line-through;opacity:.6}
+.due{background:var(--due);border-left:3px solid var(--brick)}
+.school{background:var(--school)}.prep{background:var(--prep)}.fixed{background:var(--fixed)}
+.free{border:1px dashed var(--rule);color:var(--mute)}
+.day.today{outline:3px solid var(--brick)}
+.day .note{font-size:13px;color:var(--mute);margin:0 0 8px}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--brick)}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--fixed)}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--rule);white-space:nowrap}
+.pill.hot{border-color:var(--brick);color:var(--brick)}
+.pill.ok{border-color:var(--ok);color:var(--ok)}
+.tl{border-left:2px solid var(--rule);margin-left:6px;padding-left:18px}
+.tl .m{font-weight:700;margin:18px 0 6px;position:relative}
+.tl .m::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;background:var(--ink)}
+.ti{display:grid;grid-template-columns:auto 5.5em 1fr;gap:10px;align-items:start;padding:8px 10px;background:var(--panel);border:1px solid var(--rule);margin-bottom:6px;cursor:pointer}
+.ti.done .t{text-decoration:line-through;opacity:.6}
+.ti.over{border-color:var(--brick)}
+.ti.past{opacity:.55}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{border:1px solid var(--rule);background:transparent;padding:3px 10px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.entry{background:var(--panel);border:1px solid var(--rule);padding:14px;margin-bottom:10px;cursor:pointer}
+.entry p{white-space:pre-wrap;margin:6px 0 0}
+#lock{min-height:100vh;display:grid;place-items:center;padding:20px}
+#lock form{background:var(--panel);border:1px solid var(--rule);padding:28px;width:min(100%,420px)}
+#lock input{width:100%;padding:10px;border:1px solid var(--rule);background:var(--bg);margin:10px 0}
+#err{color:var(--brick);min-height:1.5em}
+dialog{border:1px solid var(--ink);background:var(--panel);padding:0;width:min(560px,94vw);max-height:90vh}
+dialog::backdrop{background:#0007}
+dialog form{padding:20px;display:grid;gap:10px}
+dialog label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+dialog input:not([type=checkbox]),dialog select,dialog textarea,.field{width:100%;padding:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+dialog textarea{min-height:110px;resize:vertical}
+dialog .chk{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.acts .btn.danger{margin-right:auto}
+.hidden{display:none!important}
+@media(max-width:640px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+
+<div id="lock">
+<form id="lockForm">
+<h1 style="font-size:30px">Road to Dream School</h1>
+<p class="mute">Private planner. Enter your password to unlock.</p>
+<input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
+<div id="err" role="alert"></div>
+<button class="btn pri" style="width:100%">Unlock</button>
+</form>
+</div>
+
+<div id="app" class="hidden">
+<header class="top"><div class="wrap">
+<div class="bar"><span class="brand">Road to Dream School</span><span id="status"></span><button class="btn sm" id="lockBtn">Lock</button></div>
+<nav id="nav"></nav>
+</div></header>
+<main><div class="wrap" id="view"></div></main>
+</div>
+
+<dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
+
+<script>
+(()=>{
+"use strict";
+// ---------- crypto ----------
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s="";u=new Uint8Array(u);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const ITER=250000;
+async function deriveKey(pw,salt,iter=ITER){const base=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function sealWith(key,salt,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(obj)));return {v:1,kdf:"PBKDF2-SHA256",iter:ITER,salt:b64(salt),iv:b64(iv),updated:obj.updated,ct:b64(ct)}}
+async function openBox(box,pw){const salt=unb64(box.salt);const key=await deriveKey(pw,salt,box.iter||ITER);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(box.iv)},key,unb64(box.ct));return {data:JSON.parse(dec.decode(pt)),key,salt}}
+
+// ---------- state ----------
+let D=null,KEY=null,SALT=null,PW=null;
+const LS_BOX="dsp.box",LS_CFG="dsp.cfg";
+const cfg=Object.assign({owner:"",repo:"",token:"",file:"data.enc.json",branch:"main"},JSON.parse(localStorage.getItem(LS_CFG)||"{}"));
+(function guessRepo(){const h=location.hostname,m=h.match(/^([^.]+)\.github\.io$/i);if(m&&!cfg.owner)cfg.owner=m[1];const p=location.pathname.split("/").filter(Boolean)[0];if(m&&!cfg.repo&&p&&!p.includes("."))cfg.repo=p})();
+const saveCfg=()=>localStorage.setItem(LS_CFG,JSON.stringify(cfg));
+let remoteSha=null;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayStr=()=>new Date().toLocaleDateString("en-CA");
+const parseD=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const daysTo=s=>s?Math.round((parseD(s)-parseD(todayStr()))/864e5):null;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fmt=s=>{if(!s)return"";const d=parseD(s);return `${MON[d.getMonth()]} ${d.getDate()}`};
+const fmtY=s=>{if(!s)return"";const d=parseD(s);return `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`};
+const fmtDow=s=>{const d=parseD(s);return `${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}`};
+const addDays=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return d.toLocaleDateString("en-CA")};
+const mondayOf=s=>{const d=parseD(s);const k=(d.getDay()+6)%7;return addDays(s,-k)};
+const left=n=>n===null?"":n<0?`${-n}d ago`:n===0?"today":`in ${n}d`;
+
+// ---------- persistence ----------
+function setStatus(t){$("status").textContent=t}
+let pushTimer=null;
+async function persist(){
+  D.updated=new Date().toISOString();
+  const box=await sealWith(KEY,SALT,D);
+  localStorage.setItem(LS_BOX,JSON.stringify(box));
+  if(cfg.token&&cfg.owner&&cfg.repo){setStatus("Saved on this device, syncing…");clearTimeout(pushTimer);pushTimer=setTimeout(()=>push(box),1500)}
+  else setStatus("Saved on this device only (set up sync in Settings)");
+}
+const api=(path,opt={})=>fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`,Object.assign({},opt,{headers:Object.assign({"Authorization":"Bearer "+cfg.token,"Accept":"application/vnd.github+json"},opt.headers||{})}));
+async function push(box){
+  try{
+    if(!remoteSha){const r=await api(cfg.file+"?ref="+cfg.branch);if(r.ok)remoteSha=(await r.json()).sha}
+    const body={message:"Update planner data",content:btoa(JSON.stringify(box)),branch:cfg.branch};if(remoteSha)body.sha=remoteSha;
+    let r=await api(cfg.file,{method:"PUT",body:JSON.stringify(body)});
+    if(r.status===409||r.status===422){remoteSha=null;const g=await api(cfg.file+"?ref="+cfg.branch);if(g.ok){body.sha=(await g.json()).sha;r=await api(cfg.file,{method:"PUT",body:JSON.stringify(body)})}}
+    if(!r.ok)throw new Error((await r.json()).message||r.status);
+    remoteSha=(await r.json()).content.sha;
+    setStatus("Synced to GitHub "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}));
+  }catch(e){setStatus("Sync failed: "+e.message+". Saved on this device.")}
+}
+async function loadBoxes(){
+  const boxes=[];
+  try{const r=await fetch(cfg.file+"?t="+Date.now(),{cache:"no-store"});if(r.ok)boxes.push({src:"site",box:await r.json()})}catch(e){}
+  const l=localStorage.getItem(LS_BOX);if(l)try{boxes.push({src:"device",box:JSON.parse(l)})}catch(e){}
+  boxes.sort((a,b)=>String(b.box.updated||"").localeCompare(String(a.box.updated||"")));
+  return boxes;
+}
+
+// ---------- unlock ----------
+$("lockForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("err").textContent="Unlocking…";
+  const pw=$("pw").value;const boxes=await loadBoxes();
+  if(!boxes.length){$("err").textContent="Couldn't find the data file.";return}
+  for(const {box} of boxes){try{const o=await openBox(box,pw);D=o.data;KEY=o.key;SALT=o.salt;PW=pw;break}catch(err){}}
+  if(!D){$("err").textContent="Wrong password.";return}
+  $("pw").value="";$("err").textContent="";$("lock").classList.add("hidden");$("app").classList.remove("hidden");
+  setStatus("Last updated "+new Date(D.updated).toLocaleString());
+  go(location.hash.slice(1)||"today");
+});
+$("lockBtn").addEventListener("click",()=>{D=KEY=SALT=PW=null;$("view").innerHTML="";$("app").classList.add("hidden");$("lock").classList.remove("hidden");$("pw").focus()});
+
+// ---------- schemas ----------
+const CATS=["Academics","Tests","Research","Inventions","Math & CS","Activities","Service","Essays","Applications","Planning","Portfolio"];
+const S={
+ block:{t:"Plan block",f:[["time","Time","text"],["text","Task","text"],["type","Type","select",["due","school","prep","fixed","free"]],["done","Done","check"]]},
+ day:{t:"Day",f:[["date","Date","date"],["note","Note (e.g. school day, leave day)","text"]]},
+ timeline:{t:"Timeline item",f:[["date","Date","date"],["title","What","text"],["cat","Category","select",CATS],["notes","Notes","textarea"],["done","Done","check"]]},
+ goals:{t:"Goal",f:[["area","Area","select",CATS],["goal","Goal","text"],["target","Target","text"],["status","Status","select",["Idea","Not started","Planned","In progress","Done"]],["notes","Notes","textarea"]]},
+ schools:{t:"School",f:[["name","School","text"],["program","Program / major","text"],["country","Country","select",["US","UK","Other"]],["tier","Tier","select",["Reach","Target","Likely"]],["plan","Round (ED, EA, RD, UC app, UCAS…)","text"],["deadline","Deadline","date"],["tests","Tests needed","text"],["status","Status","select",["Researching","Shortlisted","Applying","Submitted","Accepted","Deferred","Waitlisted","Rejected","Dropped"]],["essays","Essays progress","text"],["recs","Recommendations","text"],["portal","Portal / login notes (no passwords)","text"],["notes","Notes","textarea"]]},
+ activities:{t:"Activity",f:[["cat","Category","text"],["name","Activity","text"],["years","Grades / years","text"],["role","Role","text"],["hours","Hours","text"],["notes","Notes","textarea"]]},
+ log:{t:"Journal entry",f:[["date","Date","date"],["cat","Category","select",["Meeting","Event","Competition","Research","Idea","Reflection","Other"]],["title","Title","text"],["text","Notes","textarea"]]},
+ todos:{t:"To-do",f:[["text","To-do","text"],["due","Due","date"],["done","Done","check"]]},
+ grades:{t:"Grade year",f:[["year","Year","text"],["gpa","GPA","text"],["notes","Notes","text"]]},
+ tests:{t:"Test",f:[["test","Test","text"],["date","Date","date"],["score","Score","text"],["detail","Details","text"]]},
+ aps:{t:"AP course",f:[["course","Course","text"],["grade","Grade taken","text"],["score","Exam score","text"]]},
+ awards:{t:"Award",f:[["year","Year","text"],["name","Award","text"]]},
+};
+const blank=k=>{const o={};for(const [n,,t] of S[k].f)o[n]=t==="check"?false:"";if(k==="log"||k==="timeline")o.date=todayStr();return o};
+
+// ---------- modal form ----------
+function edit(k,obj,{onSave,onDelete}={}){
+  const f=$("dlgForm"),isNew=!onDelete;
+  f.innerHTML=`<h2 style="margin:0">${isNew?"Add":"Edit"} ${esc(S[k].t.toLowerCase())}</h2>`+S[k].f.map(([n,l,t,opts])=>{
+    const v=obj[n];
+    if(t==="check")return `<label class="chk"><input type="checkbox" name="${n}" ${v?"checked":""}> ${esc(l)}</label>`;
+    if(t==="select"){const o=[...opts];if(v&&!o.includes(v))o.unshift(v);return `<label>${esc(l)}<select name="${n}">${o.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`}
+    if(t==="textarea")return `<label>${esc(l)}<textarea name="${n}">${esc(v)}</textarea></label>`;
+    return `<label>${esc(l)}<input type="${t}" name="${n}" value="${esc(v)}"></label>`;
+  }).join("")+`<div class="acts">${onDelete?'<button type="button" class="btn danger" data-x="del">Delete</button>':""}<button type="button" class="btn" data-x="cancel">Cancel</button><button class="btn pri" value="save">Save</button></div>`;
+  const dlg=$("dlg");
+  f.onclick=e=>{const x=e.target.dataset.x;if(x==="cancel")dlg.close();if(x==="del"&&confirmDel()){dlg.close();onDelete();persist();render()}};
+  f.onsubmit=e=>{e.preventDefault();for(const [n,,t] of S[k].f){const el=f.elements[n];obj[n]=t==="check"?el.checked:el.value}dlg.close();onSave&&onSave(obj);persist();render()};
+  dlg.showModal();
+}
+let delArm=0;function confirmDel(){const now=Date.now();if(now-delArm<4000)return true;delArm=now;const b=$("dlgForm").querySelector("[data-x=del]");b.textContent="Tap again to delete";return false}
+const listEdit=(k,arr,i)=>edit(k,arr[i],{onSave:()=>{},onDelete:()=>arr.splice(i,1)});
+const listAdd=(k,arr,preset={})=>edit(k,Object.assign(blank(k),preset),{onSave:o=>arr.push(o)});
+
+// ---------- router ----------
+const VIEWS=[["today","Today"],["plan","Daily plan"],["timeline","Timeline"],["goals","Long-term goals"],["schools","School list"],["apps","Applications"],["profile","Profile"],["activities","Activities"],["journal","Journal"],["settings","Settings"]];
+let cur="today",planWeek=null,tlFilter="All",schoolFilter="All",logFilter="All";
+$("nav").innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}">${l}</button>`).join("");
+$("nav").addEventListener("click",e=>{const v=e.target.dataset.v;if(v)go(v)});
+function go(v){if(!VIEWS.some(x=>x[0]===v))v="today";cur=v;history.replaceState(null,"","#"+v);render();window.scrollTo(0,0)}
+function render(){if(!D)return;for(const b of $("nav").children)b.setAttribute("aria-current",b.dataset.v===cur);$("view").innerHTML=R[cur]();}
+
+// handlers: data-a="action" data-i="index"
+const H={};
+$("view").addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;if(e.target.type==="checkbox"&&el.tagName!=="INPUT")return;const fn=H[el.dataset.a];if(fn)fn(el,e)});
+$("view").addEventListener("change",e=>{const el=e.target.closest("[data-c]");if(el&&H[el.dataset.c])H[el.dataset.c](el,e)});
+
+const dayIdx=date=>D.days.findIndex(d=>d.date===date);
+const blockHTML=(b,di,bi)=>`<div class="b ${esc(b.type)}${b.done?" done":""}" data-a="editBlock" data-d="${di}" data-i="${bi}"><input type="checkbox" data-c="tickBlock" data-d="${di}" data-i="${bi}" ${b.done?"checked":""} aria-label="Done"><time>${esc(b.time)}</time><span>${esc(b.text)}</span></div>`;
+const dayCard=(d,di)=>`<div class="card day${d.date===todayStr()?" today":""}"><div class="row" style="justify-content:space-between"><h3>${esc(fmtDow(d.date))}</h3><button class="btn sm" data-a="editDay" data-d="${di}">Edit</button></div><p class="note">${esc(d.note)}</p>${d.blocks.map((b,bi)=>blockHTML(b,di,bi)).join("")}<button class="add" data-a="addBlock" data-d="${di}">+ Add block</button></div>`;
+H.editBlock=el=>{const d=D.days[el.dataset.d];listEdit("block",d.blocks,+el.dataset.i)};
+H.tickBlock=el=>{const b=D.days[el.dataset.d].blocks[el.dataset.i];b.done=el.checked;persist();render()};
+H.addBlock=el=>listAdd("block",D.days[el.dataset.d].blocks,{type:"prep"});
+H.editDay=el=>{const i=+el.dataset.d;edit("day",D.days[i],{onSave:()=>D.days.sort((a,b)=>a.date.localeCompare(b.date)),onDelete:()=>D.days.splice(i,1)})};
+H.addDay=el=>edit("day",{date:el.dataset.date||todayStr(),note:""},{onSave:o=>{if(dayIdx(o.date)<0){D.days.push({date:o.date,note:o.note,blocks:[]});D.days.sort((a,b)=>a.date.localeCompare(b.date))}planWeek=mondayOf(o.date)}});
+H.tickTodo=el=>{D.todos[el.dataset.i].done=el.checked;persist();render()};
+H.editTodo=el=>listEdit("todos",D.todos,+el.dataset.i);
+H.addTodo=()=>listAdd("todos",D.todos);
+H.tickTl=el=>{D.timeline[el.dataset.i].done=el.checked;persist();render()};
+H.editTl=el=>edit("timeline",D.timeline[el.dataset.i],{onSave:sortTl,onDelete:()=>D.timeline.splice(+el.dataset.i,1)});
+H.addTl=()=>edit("timeline",blank("timeline"),{onSave:o=>{D.timeline.push(o);sortTl()}});
+const sortTl=()=>D.timeline.sort((a,b)=>a.date.localeCompare(b.date));
+H.tlF=el=>{tlFilter=el.dataset.f;render()};
+H.wk=el=>{planWeek=addDays(planWeek,+el.dataset.n*7);render()};
+H.wkToday=()=>{planWeek=mondayOf(todayStr());render()};
+H.go=el=>go(el.dataset.v);
+H.edit=el=>{const k=el.dataset.k,arr=el.dataset.p?D.profile[k]:D[k];listEdit(k,arr,+el.dataset.i)};
+H.add=el=>{const k=el.dataset.k,arr=el.dataset.p?D.profile[k]:D[k];listAdd(k,arr,el.dataset.preset?JSON.parse(el.dataset.preset):{})};
+H.scF=el=>{schoolFilter=el.dataset.f;render()};
+H.logF=el=>{logFilter=el.dataset.f;render()};
+H.quickLog=()=>{const t=$("qlTitle").value.trim(),x=$("qlText").value.trim();if(!t&&!x)return;D.log.push({date:todayStr(),cat:$("qlCat").value,title:t||"Note",text:x});persist();render()};
+H.editSummary=()=>{const f=$("dlgForm");f.innerHTML=`<h2 style="margin:0">Edit summary</h2><textarea name="s">${esc(D.profile.summary)}</textarea><div class="acts"><button type="button" class="btn" data-x="cancel">Cancel</button><button class="btn pri">Save</button></div>`;f.onclick=e=>{if(e.target.dataset.x==="cancel")$("dlg").close()};f.onsubmit=e=>{e.preventDefault();D.profile.summary=f.elements.s.value;$("dlg").close();persist();render()};$("dlg").showModal()};
+
+const pillStatus=s=>{const hot=["Not started","Applying"].includes(s),ok=["Done","Submitted","Accepted"].includes(s);return `<span class="pill${hot?" hot":ok?" ok":""}">${esc(s)}</span>`};
+const tlItem=(t,i)=>{const n=daysTo(t.date),over=!t.done&&n<0;return `<div class="ti${t.done?" done":""}${over?" over":""}${t.done&&n<0?" past":""}" data-a="editTl" data-i="${i}"><input type="checkbox" data-c="tickTl" data-i="${i}" ${t.done?"checked":""} aria-label="Done"><span class="small mute">${esc(fmt(t.date))}<br>${esc(left(n))}</span><span><span class="t">${esc(t.title)}</span> <span class="pill">${esc(t.cat)}</span>${t.notes?`<br><span class="small mute">${esc(t.notes)}</span>`:""}</span></div>`};
+const chips=(act,cur,opts)=>`<div class="chips">${opts.map(o=>`<button data-a="${act}" data-f="${esc(o)}" aria-pressed="${o===cur}">${esc(o)}</button>`).join("")}</div>`;
+const table=(k,arr,cols,p)=>`<table><thead><tr>${cols.map(([,l,c])=>`<th class="${c||""}">${esc(l)}</th>`).join("")}</tr></thead><tbody>${arr.map((o,i)=>`<tr data-a="edit" data-k="${k}" data-i="${i}" ${p?'data-p="1"':""}>${cols.map(([n,,c,fn])=>`<td class="${c||""}">${fn?fn(o):esc(o[n])}</td>`).join("")}</tr>`).join("")}</tbody></table><button class="add" data-a="add" data-k="${k}" ${p?'data-p="1"':""}>+ Add</button>`;
+
+// ---------- views ----------
+const R={};
+R.today=()=>{
+  const t=todayStr(),di=dayIdx(t);
+  const nextDl=[...D.schools].filter(s=>s.deadline&&daysTo(s.deadline)>=0).sort((a,b)=>a.deadline.localeCompare(b.deadline))[0];
+  const up=D.timeline.map((x,i)=>[x,i]).filter(([x])=>!x.done&&daysTo(x.date)<=45).slice(0,10);
+  const todos=D.todos.map((x,i)=>[x,i]).sort((a,b)=>(a[0].done-b[0].done)||String(a[0].due||"9").localeCompare(String(b[0].due||"9")));
+  const goalsOpen=D.goals.filter(g=>g.status!=="Done").length;
+  return `<h1>${esc(fmtDow(t))}</h1><p class="mute">Your plan, deadlines and notes in one place.</p>
+  <div class="stat"><div class="r"><b>${daysTo("2027-10-15")}</b>days to ED submit target (Oct 15)</div><div><b>${daysTo("2027-11-01")}</b>days to Nov 1 deadlines</div><div><b>${nextDl?esc(daysTo(nextDl.deadline)):"–"}</b>days to next school deadline${nextDl?` (${esc(nextDl.name)})`:""}</div><div><b>${goalsOpen}</b>goals still open</div></div>
+  <div class="two"><div><h2>Today's plan</h2>${di>=0?dayCard(D.days[di],di):`<div class="card"><p class="mute">Nothing planned for today yet.</p><button class="btn" data-a="addDay" data-date="${t}">Plan today</button></div>`}
+  <h2>To-do</h2><div class="card">${todos.map(([x,i])=>`<div class="ti${x.done?" done":""}${!x.done&&x.due&&daysTo(x.due)<0?" over":""}" data-a="editTodo" data-i="${i}" style="border:0;padding:6px 0;margin:0"><input type="checkbox" data-c="tickTodo" data-i="${i}" ${x.done?"checked":""} aria-label="Done"><span class="small mute">${esc(fmt(x.due))}</span><span class="t">${esc(x.text)}</span></div>`).join("")||'<p class="mute">Nothing here.</p>'}<button class="add" data-a="addTodo">+ Add to-do</button></div></div>
+  <div><h2>Coming up (next 45 days)</h2>${up.map(([x,i])=>tlItem(x,i)).join("")||'<p class="mute">Nothing in the next 45 days.</p>'}<button class="btn sm" data-a="go" data-v="timeline">Full timeline</button>
+  <h2>Quick note</h2><div class="card" style="display:grid;gap:8px"><div class="row"><select id="qlCat" class="field" style="width:auto">${S.log.f[1][3].map(c=>`<option>${c}</option>`).join("")}</select><input id="qlTitle" class="field" style="flex:1" placeholder="Title"></div><textarea id="qlText" class="field" rows="3" placeholder="What happened? What's next?"></textarea><div><button class="btn pri" data-a="quickLog">Add to journal</button></div></div></div></div>`;
+};
+R.plan=()=>{
+  if(!planWeek)planWeek=mondayOf(todayStr());
+  const days=[];for(let i=0;i<7;i++){const ds=addDays(planWeek,i),di=dayIdx(ds);days.push(di>=0?dayCard(D.days[di],di):`<div class="card day${ds===todayStr()?" today":""}"><h3>${esc(fmtDow(ds))}</h3><p class="note">No plan</p><button class="add" data-a="addDay" data-date="${ds}">+ Plan this day</button></div>`)}
+  const hrs=t=>{const m=String(t).match(/^(\d+):(\d+)\s*[–-]\s*(\d+):(\d+)$/);if(!m)return 0;let a=+m[1]+m[2]/60,b=+m[3]+m[4]/60;if(b<a)b+=12;return b-a};
+  const wb=D.days.filter(d=>d.date>=planWeek&&d.date<=addDays(planWeek,6)).flatMap(d=>d.blocks);
+  const sum=c=>Math.round(wb.filter(b=>b.type===c).reduce((s,b)=>s+hrs(b.time),0)*10)/10;
+  return `<h1>Daily plan</h1><p class="mute">Every deadline gets a work block the day before. Free time goes to college prep. Tap a block to edit it, tick it when done.</p>
+  <div class="row" style="margin:14px 0"><button class="btn" data-a="wk" data-n="-1">← Prev</button><b>${esc(fmtY(planWeek))} to ${esc(fmt(addDays(planWeek,6)))}</b><button class="btn" data-a="wk" data-n="1">Next →</button><button class="btn sm" data-a="wkToday">This week</button></div>
+  <div class="row small mute" style="gap:14px;margin-bottom:10px"><span class="pill" style="background:var(--due)">Deadline/test</span><span class="pill" style="background:var(--school)">Schoolwork</span><span class="pill" style="background:var(--prep)">College prep</span><span class="pill" style="background:var(--fixed)">Fixed event</span><span class="pill">Free</span></div>
+  <div class="grid">${days.join("")}</div>
+  <div class="stat"><div class="r"><b>${wb.filter(b=>b.type==="due").length}</b>deadlines or tests</div><div><b>${sum("school")} h</b>schoolwork</div><div><b>${sum("prep")} h</b>college prep</div><div><b>${wb.filter(b=>b.done).length}/${wb.filter(b=>b.type!=="free").length}</b>blocks done</div></div>`;
+};
+R.timeline=()=>{
+  const cats=["All",...new Set(D.timeline.map(t=>t.cat))];
+  const items=D.timeline.map((t,i)=>[t,i]).filter(([t])=>tlFilter==="All"||t.cat===tlFilter);
+  let html="",m="";for(const [t,i] of items){const mm=t.date.slice(0,7);if(mm!==m){m=mm;const d=parseD(t.date);html+=`<div class="m">${MON[d.getMonth()]} ${d.getFullYear()}</div>`}html+=tlItem(t,i)}
+  return `<h1>Long timeline</h1><p class="mute">From now to decisions in 2028. Dates marked "check" are typical dates; confirm them when the schools post the 2027–28 cycle.</p>${chips("tlF",tlFilter,cats)}<button class="btn" data-a="addTl">+ Add item</button><div class="tl">${html}</div>`;
+};
+R.goals=()=>{
+  const areas=[...new Set(D.goals.map(g=>g.area))];
+  return `<h1>Long-term goals</h1><p class="mute">What to build before applying, from your profile and the consultant's gap list.</p>
+  <div class="stat">${["Not started","Planned","In progress","Done"].map(s=>`<div${s==="Not started"?' class="r"':""}><b>${D.goals.filter(g=>g.status===s).length}</b>${s}</div>`).join("")}</div>
+  ${areas.map(a=>`<h2>${esc(a)}</h2><table><thead><tr><th>Goal</th><th>Target</th><th>Status</th><th class="hide-sm">Notes</th></tr></thead><tbody>${D.goals.map((g,i)=>[g,i]).filter(([g])=>g.area===a).map(([g,i])=>`<tr data-a="edit" data-k="goals" data-i="${i}"><td>${esc(g.goal)}</td><td>${esc(g.target)}</td><td>${pillStatus(g.status)}</td><td class="hide-sm small mute">${esc(g.notes)}</td></tr>`).join("")}</tbody></table>`).join("")}
+  <button class="add" data-a="add" data-k="goals">+ Add goal</button>`;
+};
+R.schools=()=>{
+  const list=D.schools.map((s,i)=>[s,i]).filter(([s])=>schoolFilter==="All"||s.country===schoolFilter);
+  return `<h1>School list</h1><p class="mute">Draft list for computer / electrical engineering. Tap a school to edit; move it between tiers as things change.</p>${chips("scF",schoolFilter,["All","US","UK","Other"])}
+  ${["Reach","Target","Likely"].map(t=>`<h2>${t} <span class="mute small">(${list.filter(([s])=>s.tier===t).length})</span></h2><div class="grid">${list.filter(([s])=>s.tier===t).map(([s,i])=>`<div class="card" data-a="edit" data-k="schools" data-i="${i}" style="cursor:pointer"><div class="row" style="justify-content:space-between"><h3>${esc(s.name)}</h3><span class="pill">${esc(s.country)}</span></div><p class="small" style="margin:0">${esc(s.program)}</p><p class="small mute" style="margin:4px 0">${esc(s.plan)} · ${esc(fmtY(s.deadline))} · ${esc(s.tests)}</p>${s.notes?`<p class="small" style="margin:0">${esc(s.notes)}</p>`:""}<div style="margin-top:6px">${pillStatus(s.status)}</div></div>`).join("")}</div>`).join("")}
+  <button class="add" data-a="add" data-k="schools">+ Add school</button>`;
+};
+R.apps=()=>{
+  const list=D.schools.map((s,i)=>[s,i]).sort((a,b)=>String(a[0].deadline||"9").localeCompare(String(b[0].deadline||"9")));
+  const cnt=s=>D.schools.filter(x=>x.status===s).length;
+  return `<h1>Applications</h1><p class="mute">Every school by deadline. Track essays, recommendations and portal checks here. Never store passwords on this site.</p>
+  <div class="stat"><div><b>${D.schools.length}</b>schools</div><div><b>${cnt("Applying")}</b>applying</div><div><b>${cnt("Submitted")}</b>submitted</div><div><b>${cnt("Accepted")}</b>accepted</div></div>
+  <table><thead><tr><th>School</th><th>Round</th><th>Deadline</th><th>Status</th><th class="hide-sm">Essays</th><th class="hide-sm">Recs</th><th class="hide-sm">Portal</th></tr></thead><tbody>${list.map(([s,i])=>{const n=daysTo(s.deadline);return `<tr data-a="edit" data-k="schools" data-i="${i}"><td><b>${esc(s.name)}</b><br><span class="small mute">${esc(s.program)}</span></td><td>${esc(s.plan)}</td><td>${esc(fmtY(s.deadline))}<br><span class="small ${n!==null&&n<30&&n>=0?"pill hot":"mute"}">${esc(left(n))}</span></td><td>${pillStatus(s.status)}</td><td class="hide-sm small">${esc(s.essays)}</td><td class="hide-sm small">${esc(s.recs)}</td><td class="hide-sm small">${esc(s.portal)}</td></tr>`}).join("")}</tbody></table>
+  <button class="add" data-a="add" data-k="schools">+ Add school</button>
+  <h2>Rules from the consultant</h2><ul><li>Submit ED/EA around Oct 15–20, not on Nov 1.</li><li>3–5 days after submitting, log into each portal and check SAT, transcript and recs arrived.</li><li>Never share your Common App login, and don't hand essays or data to the school counselor or friends.</li><li>UK: one UCAS personal statement covers all five choices; Oxford or Cambridge, not both.</li></ul>`;
+};
+R.profile=()=>{
+  const P=D.profile;
+  return `<h1>Profile</h1><p>${esc(P.summary)} <button class="btn sm" data-a="editSummary">Edit</button></p>
+  <div class="two"><div><h2>GPA</h2>${table("grades",P.grades,[["year","Year"],["gpa","GPA"],["notes","Notes"]],1)}
+  <h2>Tests</h2>${table("tests",P.tests,[["test","Test"],["date","Date",,o=>esc(fmtY(o.date))],["score","Score"],["detail","Details","small"]],1)}</div>
+  <div><h2>AP courses</h2>${table("aps",P.aps,[["course","Course"],["grade","Grade"],["score","Score"]],1)}</div></div>
+  <h2>Honors and awards</h2>${table("awards",P.awards,[["year","Year"],["name","Award"]],1)}`;
+};
+R.activities=()=>{
+  const cats=[...new Set(D.activities.map(a=>a.cat))];
+  return `<h1>Activities</h1><p class="mute">Your running activity list, ready to turn into the Common App's 10 slots. Record everything, even small things.</p>
+  ${cats.map(c=>`<h2>${esc(c)}</h2><table><thead><tr><th>Activity</th><th>Years</th><th>Role</th><th class="hide-sm">Hours</th><th class="hide-sm">Notes</th></tr></thead><tbody>${D.activities.map((a,i)=>[a,i]).filter(([a])=>a.cat===c).map(([a,i])=>`<tr data-a="edit" data-k="activities" data-i="${i}"><td>${esc(a.name)}</td><td>${esc(a.years)}</td><td>${esc(a.role)}</td><td class="hide-sm">${esc(a.hours)}</td><td class="hide-sm small mute">${esc(a.notes)}</td></tr>`).join("")}</tbody></table>`).join("")}
+  <button class="add" data-a="add" data-k="activities">+ Add activity</button>`;
+};
+R.journal=()=>{
+  const cats=["All",...new Set(D.log.map(l=>l.cat))];
+  const list=D.log.map((l,i)=>[l,i]).filter(([l])=>logFilter==="All"||l.cat===logFilter).sort((a,b)=>b[0].date.localeCompare(a[0].date));
+  return `<h1>Journal</h1><p class="mute">Record meetings, events, results and ideas as they happen. These become essay material later.</p>${chips("logF",logFilter,cats)}
+  <button class="btn pri" data-a="add" data-k="log" style="margin-bottom:12px">+ New entry</button>
+  ${list.map(([l,i])=>`<div class="entry" data-a="edit" data-k="log" data-i="${i}"><div class="row"><b>${esc(l.title)}</b><span class="pill">${esc(l.cat)}</span><span class="small mute">${esc(fmtY(l.date))}</span></div><p>${esc(l.text)}</p></div>`).join("")||'<p class="mute">No entries yet.</p>'}`;
+};
+R.settings=()=>`<h1>Settings</h1>
+  <div class="two"><div class="card"><h2 style="margin-top:0">Sync across devices</h2>
+  <p class="small">Edits save on this device right away. To make them show up everywhere, paste a GitHub fine-grained token with <b>Contents: read and write</b> on this repo only. It stays in this browser and is never put in the repo. Do this once per device.</p>
+  <div style="display:grid;gap:8px"><label class="small mute">Owner<input id="sOwner" class="field" value="${esc(cfg.owner)}"></label><label class="small mute">Repository<input id="sRepo" class="field" value="${esc(cfg.repo)}"></label><label class="small mute">Branch<input id="sBranch" class="field" value="${esc(cfg.branch)}"></label><label class="small mute">Token<input id="sToken" class="field" type="password" value="${esc(cfg.token)}" placeholder="github_pat_…"></label>
+  <div class="row"><button class="btn pri" data-a="saveCfg">Save and sync now</button><button class="btn" data-a="clearTok">Forget token</button></div></div></div>
+  <div class="card"><h2 style="margin-top:0">Password</h2><p class="small">Changing it re-encrypts everything. With sync on, other devices need the new password next time.</p>
+  <div style="display:grid;gap:8px"><input id="np1" class="field" type="password" placeholder="New password (10+ characters)" autocomplete="new-password"><input id="np2" class="field" type="password" placeholder="Repeat new password" autocomplete="new-password"><div><button class="btn pri" data-a="chPw">Change password</button></div><span id="pwMsg" class="small"></span></div>
+  <h2>Backup</h2><div class="row"><button class="btn" data-a="exp">Download backup (unencrypted JSON)</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" accept=".json" data-c="imp" class="hidden"></label></div></div></div>`;
+H.saveCfg=()=>{cfg.owner=$("sOwner").value.trim();cfg.repo=$("sRepo").value.trim();cfg.branch=$("sBranch").value.trim()||"main";cfg.token=$("sToken").value.trim();remoteSha=null;saveCfg();persist()};
+H.clearTok=()=>{cfg.token="";saveCfg();render();setStatus("Token removed from this device")};
+H.chPw=async()=>{const a=$("np1").value,b=$("np2").value;if(a.length<10){$("pwMsg").textContent="Use at least 10 characters.";return}if(a!==b){$("pwMsg").textContent="The two don't match.";return}SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await deriveKey(a,SALT);PW=a;await persist();$("pwMsg").textContent="Password changed."};
+H.exp=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download="dream-school-backup-"+todayStr()+".json";a.click()};
+H.imp=async el=>{const f=el.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o.days||!o.schools)throw 0;D=o;await persist();render()}catch(e){setStatus("That file isn't a planner backup.")}};
+})();
+</script>
+</body>
+</html>
