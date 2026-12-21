@@ -240,7 +240,7 @@ document.addEventListener("mousemove",e=>{const t=e.target.closest&&e.target.clo
 function setStatus(t){$("status").textContent=t}
 let pushTimer=null;
 async function persist(){
-  D.updated=new Date().toISOString();
+  delete D.claudeUpdate;D.updated=new Date().toISOString();
   const box=await sealWith(KEY,SALT,D);
   localStorage.setItem(LS_BOX,JSON.stringify(box));
   if(cfg.token&&cfg.owner&&cfg.repo){setStatus("Saved here · syncing…");clearTimeout(pushTimer);pushTimer=setTimeout(()=>push(box),1500)}
@@ -260,8 +260,8 @@ async function push(box){
 }
 async function loadBoxes(){
   const boxes=[];
-  try{const r=await fetch(cfg.file+"?t="+Date.now(),{cache:"no-store"});if(r.ok)boxes.push(await r.json())}catch(e){}
-  const l=localStorage.getItem(LS_BOX);if(l)try{boxes.push(JSON.parse(l))}catch(e){}
+  try{const r=await fetch(cfg.file+"?t="+Date.now(),{cache:"no-store"});if(r.ok){const x=await r.json();x._src="site";boxes.push(x)}}catch(e){}
+  const l=localStorage.getItem(LS_BOX);if(l)try{const x=JSON.parse(l);x._src="device";boxes.push(x)}catch(e){}
   boxes.sort((a,b)=>String(b.updated||"").localeCompare(String(a.updated||"")));
   return boxes;
 }
@@ -273,12 +273,17 @@ function migrate(){
   return changed;
 }
 
+function fillMissing(t,u){const tp=t.profile=t.profile||{},up=u.profile||{};for(const k in up){if(k==="grades"){for(const g of up.grades||[]){const x=(tp.grades=tp.grades||[]).find(y=>y.year===g.year);if(x&&!x.gpa&&g.gpa)Object.assign(x,g);else if(!x)tp.grades.push(g)}}else if(!(k in tp))tp[k]=up[k]}if(!t.links&&u.links)t.links=u.links}
 // ---------- unlock ----------
 $("lockForm").addEventListener("submit",async e=>{
   e.preventDefault();$("err").textContent="Unlocking…";
   const pw=$("pw").value;const boxes=await loadBoxes();
   if(!boxes.length){$("err").textContent="Couldn't find the data file.";return}
-  for(const box of boxes){try{const o=await openBox(box,pw);D=o.data;KEY=o.key;SALT=o.salt;break}catch(err){}}
+  const opened=[];for(const box of boxes){try{const o=await openBox(box,pw);o.src=box._src;opened.push(o)}catch(err){}}
+  if(opened.length){let base=opened[0];const site=opened.find(o=>o.src==="site"&&o.data.claudeUpdate),dev=opened.find(o=>o.src==="device");
+    // A Claude-prepared update on the site must not hide edits made on this device since that update's starting point.
+    if(site&&dev){if(String(dev.data.updated)>String(site.data.claudeUpdate.base)){base=dev;fillMissing(dev.data,site.data)}else base=site}
+    D=base.data;KEY=base.key;SALT=base.salt;delete D.claudeUpdate}
   if(!D){$("err").textContent="Wrong password.";return}
   $("pw").value="";$("err").textContent="";$("lock").classList.add("hidden");$("app").classList.remove("hidden");
   setStatus("Updated "+new Date(D.updated).toLocaleDateString());
