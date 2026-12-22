@@ -273,7 +273,7 @@ function migrate(){
   return changed;
 }
 
-function fillMissing(t,u){const tp=t.profile=t.profile||{},up=u.profile||{};for(const k in up){if(k==="grades"){for(const g of up.grades||[]){const x=(tp.grades=tp.grades||[]).find(y=>y.year===g.year);if(x&&!x.gpa&&g.gpa)Object.assign(x,g);else if(!x)tp.grades.push(g)}}else if(!(k in tp))tp[k]=up[k]}if(!t.links&&u.links)t.links=u.links}
+function fillMissing(t,u){const tp=t.profile=t.profile||{},up=u.profile||{};for(const k in up){if(k==="grades"){for(const g of up.grades||[]){const x=(tp.grades=tp.grades||[]).find(y=>y.year===g.year);if(x&&!x.gpa&&g.gpa)Object.assign(x,g);else if(!x)tp.grades.push(g)}}else if(!(k in tp))tp[k]=up[k]}if(!t.links&&u.links)t.links=u.links;const add=(u.claudeUpdate&&u.claudeUpdate.addTimeline)||[];t.timeline=t.timeline||[];for(const a of add){if(!t.timeline.some(x=>x.title===a.title))t.timeline.push(a)}t.timeline.sort((a,b)=>a.date.localeCompare(b.date))}
 // ---------- unlock ----------
 $("lockForm").addEventListener("submit",async e=>{
   e.preventDefault();$("err").textContent="Unlocking…";
@@ -298,7 +298,7 @@ const STAGES=["Researching","Shortlisted","Applying","Submitted","Accepted","Def
 const S={
  block:{t:"Plan block",f:[["time","Time","text"],["text","Task","text"],["type","Type","select",["due","school","prep","fixed","free"]],["done","Done","check"]]},
  day:{t:"Day",f:[["date","Date","date"],["note","Note (e.g. school day, leave day)","text"]]},
- timeline:{t:"Timeline item",f:[["date","Date","date"],["title","What","text"],["cat","Category","select",CATS],["notes","Notes","textarea"],["done","Done","check"]]},
+ timeline:{t:"Timeline item",f:[["date","Start (or the date, for a one-day item)","date"],["end","End date (leave empty for a one-day milestone)","date"],["title","What","text"],["cat","Category","select",CATS],["notes","Notes","textarea"],["done","Done","check"]]},
  goals:{t:"Goal",f:[["area","Area","select",CATS],["goal","Goal","text"],["target","Target","text"],["status","Status","select",["Idea","Not started","Planned","In progress","Done"]],["notes","Notes","textarea"]]},
  schools:{t:"School",f:[["name","School","text"],["program","Program / major","text"],["country","Country","select",["US","UK","Other"]],["tier","Tier","select",["Reach","Target","Likely"]],["plan","Round (ED, EA, RD, UC app, UCAS…)","text"],["deadline","Deadline","date"],["tests","Tests needed","text"],["status","Status","select",STAGES],["essays","Essays progress","text"],["recs","Recommendations","text"],["portal","Portal notes (never passwords)","text"],["notes","Notes","textarea"]]},
  activities:{t:"Activity",f:[["cat","Category","text"],["name","Activity","text"],["years","Grades / years","text"],["role","Role","text"],["hours","Hours","text"],["notes","Notes","textarea"]]},
@@ -376,7 +376,8 @@ H.chk=(el,e)=>{e.stopPropagation();const s=D.schools[el.dataset.i];s.check=s.che
 H.editSummary=()=>{const f=$("dlgForm");f.innerHTML=`<h2 style="margin:0">Edit summary</h2><textarea name="s">${esc(D.profile.summary)}</textarea><div class="acts"><button type="button" class="btn" data-x="cancel">Cancel</button><button class="btn pri">Save</button></div>`;f.onclick=e=>{if(e.target.dataset.x==="cancel")$("dlg").close()};f.onsubmit=e=>{e.preventDefault();D.profile.summary=f.elements.s.value;$("dlg").close();persist();render()};$("dlg").showModal()};
 
 const chips=(act,cur,opts,col)=>`<div class="chips">${opts.map(o=>`<button data-a="${act}" data-f="${esc(o)}" aria-pressed="${o===cur}">${col&&o!=="All"?`<i class="dot" style="background:${catVar(o)}"></i>`:""}${esc(o)}</button>`).join("")}</div>`;
-const nuItem=(t,i)=>{const n=daysTo(t.date),over=!t.done&&n<0;return `<div class="nu${t.done?" done":""}${over?" over":""}" data-a="editTl" data-i="${i}">${calTile(t.date,catVar(t.cat))}<div><div class="t">${esc(t.title)}</div><div class="row" style="gap:6px;margin-top:3px"><span class="pill"><i class="dot" style="background:${catVar(t.cat)}"></i>${esc(t.cat)}</span>${cdTag(n)}</div>${t.notes?`<div class="tiny mute" style="margin-top:3px">${esc(t.notes)}</div>`:""}</div><input type="checkbox" data-c="tickTl" data-i="${i}" ${t.done?"checked":""} aria-label="Done"></div>`};
+const rangeInfo=t=>{if(!t.end)return "";const a=parseD(t.date),b=parseD(t.end),now=parseD(todayStr());const p=Math.max(0,Math.min(1,(now-a)/Math.max(1,b-a)));return `<div class="tiny mute" style="margin-top:4px">${esc(fmt(t.date))} → ${esc(fmt(t.end))} · ${Math.round((b-a)/864e5)} days${now>=a&&now<=b?` · ${daysTo(t.end)} left`:""}</div><div class="prog" style="--c:${catVar(t.cat)}"><i style="width:${p*100}%"></i></div>`};
+const nuItem=(t,i)=>{const n=t.end&&daysTo(t.date)<=0?daysTo(t.end):daysTo(t.date),over=!t.done&&n<0;return `<div class="nu${t.done?" done":""}${over?" over":""}" data-a="editTl" data-i="${i}">${calTile(t.date,catVar(t.cat))}<div><div class="t">${esc(t.title)}</div><div class="row" style="gap:6px;margin-top:3px"><span class="pill"><i class="dot" style="background:${catVar(t.cat)}"></i>${esc(t.cat)}</span>${t.end?`<span class="pill">▬ ${daysTo(t.date)<=0?"ends":"starts"}</span>`:""}${cdTag(n)}</div>${rangeInfo(t)}${t.notes?`<div class="tiny mute" style="margin-top:3px">${esc(t.notes)}</div>`:""}</div><input type="checkbox" data-c="tickTl" data-i="${i}" ${t.done?"checked":""} aria-label="Done"></div>`};
 const START="2026-12-20",ED="2027-10-15";
 
 // ---------- views ----------
@@ -388,7 +389,7 @@ R.today=()=>{
   const gDone=D.goals.reduce((s,g)=>s+(GP[g.status]||0),0)/Math.max(1,D.goals.length);
   const sub=D.schools.filter(s=>["Submitted","Accepted","Deferred","Waitlisted","Rejected"].includes(s.status)).length;
   const td=D.todos.filter(x=>!x.done).length;
-  const up=D.timeline.map((x,i)=>[x,i]).filter(([x])=>!x.done&&daysTo(x.date)<=45).slice(0,6);
+  const up=D.timeline.map((x,i)=>[x,i]).filter(([x])=>!x.done&&daysTo(x.date)<=45&&(x.end?daysTo(x.end)>=0:true)).slice(0,8);
   const todos=D.todos.map((x,i)=>[x,i]).sort((a,b)=>(a[0].done-b[0].done)||String(a[0].due||"9").localeCompare(String(b[0].due||"9")));
   const strip=[...Array(7)].map((_,k)=>{const ds=addDays(mon,k),i=dayIdx(ds),bl=i>=0?D.days[i].blocks.filter(b=>b.type!=="free"):[];const d=parseD(ds);return `<div class="sd${ds===t?" today":""}" data-a="pickDay" data-date="${ds}" data-tip="${esc(fmtDow(ds))}: ${bl.length} blocks"><div class="w">${DOW[d.getDay()]}</div><div class="n">${d.getDate()}</div><div class="dots">${bl.map(b=>`<i class="${b.done?"x":""}" style="background:${TYPEC[b.type]}"></i>`).join("")}</div></div>`}).join("");
   return `<div class="hero">${ring(pct,120,11,"var(--brick)",`${Math.round(pct*100)}%`)}<div><div class="lbl">${esc(fmtDow(t))} · countdown to submitting ED</div><div class="big">${dl} days</div><div class="lbl">until Oct 15, 2027. ${daysTo("2027-11-01")} days until the Nov 1 deadlines.</div><div class="chipsrow"><span>🎓 ${D.schools.length} schools</span><span>🎯 ${D.goals.length} goals</span><span>📓 ${D.log.length} journal ${D.log.length===1?"entry":"entries"}</span></div></div></div>
@@ -417,22 +418,27 @@ R.timeline=()=>{
   const cats=["All",...new Set(D.timeline.map(t=>t.cat))];
   const items=D.timeline.map((t,i)=>[t,i]).filter(([t])=>tlFilter==="All"||t.cat===tlFilter);
   const lanes=[...new Set(items.map(([t])=>t.cat))];
-  const all=D.timeline.map(t=>t.date).sort();const a=parseD(all[0]||todayStr()),b=parseD(all[all.length-1]||todayStr());
+  const all=D.timeline.flatMap(t=>t.end?[t.date,t.end]:[t.date]).sort();const a=parseD(all[0]||todayStr()),b=parseD(all[all.length-1]||todayStr());
   const s=new Date(a.getFullYear(),a.getMonth(),1),e=new Date(b.getFullYear(),b.getMonth()+1,1);
-  const months=(e.getFullYear()-s.getFullYear())*12+e.getMonth()-s.getMonth();const MW=78,LW=120,LH=36,W=LW+months*MW+20,Hh=34+lanes.length*LH+10;
+  const months=(e.getFullYear()-s.getFullYear())*12+e.getMonth()-s.getMonth();const MW=84,LW=124,RH=26,W=LW+months*MW+20;
   const X=d=>LW+((d-s)/864e5)/((e-s)/864e5)*months*MW;
+  // pack bars into rows per lane so they never overlap
+  const L=lanes.map(c=>{const its=items.filter(([t])=>t.cat===c);const rows=[];const bars=its.filter(([t])=>t.end).sort((p,q)=>p[0].date.localeCompare(q[0].date)).map(([t,i])=>{const x1=X(parseD(t.date)),x2=Math.max(X(parseD(t.end)),x1+10);const lw=Math.min(t.title.length*6.6+16,400);let r=rows.findIndex(end=>end<x1-4);if(r<0){r=rows.length;rows.push(0)}rows[r]=Math.max(x2,x1+lw);return {t,i,x1,x2,r}});return {c,dots:its.filter(([t])=>!t.end),bars,n:rows.length}});
+  let y0=30;const Y=L.map(l=>{const h=RH*(1+l.n)+10;const r={top:y0,h};y0+=h;return r});const Hh=y0+22;
   let svg=`<svg width="${W}" height="${Hh}">`;
-  for(let m=0;m<=months;m++){const d=new Date(s.getFullYear(),s.getMonth()+m,1),x=X(d);svg+=`<line x1="${x}" x2="${x}" y1="22" y2="${Hh}" stroke="currentColor" stroke-opacity="${d.getMonth()===0?.35:.08}"/>`;if(m<months)svg+=`<text x="${x+6}" y="16">${MON[d.getMonth()]}${d.getMonth()===0||m===0?" ’"+String(d.getFullYear()).slice(2):""}</text>`}
-  lanes.forEach((c,li)=>{const y=34+li*LH+LH/2;svg+=`<rect x="0" y="${y-LH/2+2}" width="${W}" height="${LH-4}" fill="currentColor" fill-opacity="${li%2?0:.03}"/><text class="lane-lbl" x="12" y="${y+4}">${esc(ico(c))} ${esc(c)}</text>`;
-    for(const [t,i] of items.filter(([t])=>t.cat===c)){const x=X(parseD(t.date));svg+=`<circle data-a="editTl" data-i="${i}" data-tip="${esc(fmt(t.date))}: ${esc(t.title)}" cx="${x}" cy="${y}" r="7" fill="${t.done?"var(--panel)":catVar(c)}" stroke="${catVar(c)}" stroke-width="2.5"/>`}});
-  const tx=X(parseD(todayStr()));svg+=`<line x1="${tx}" x2="${tx}" y1="20" y2="${Hh}" stroke="var(--brick)" stroke-width="2" stroke-dasharray="4 3"/><text x="${tx+4}" y="${Hh-4}" style="fill:var(--brick);font-weight:700">today</text>`;
-  const edx=X(parseD(ED));svg+=`<line x1="${edx}" x2="${edx}" y1="20" y2="${Hh}" stroke="var(--ink)" stroke-width="2"/><text x="${edx+4}" y="${Hh-4}" style="fill:var(--ink);font-weight:700">ED submit</text></svg>`;
+  for(let m=0;m<=months;m++){const d=new Date(s.getFullYear(),s.getMonth()+m,1),x=X(d);svg+=`<line x1="${x}" x2="${x}" y1="22" y2="${Hh-18}" stroke="currentColor" stroke-opacity="${d.getMonth()===0?.35:.08}"/>`;if(m<months)svg+=`<text x="${x+6}" y="16">${MON[d.getMonth()]}${d.getMonth()===0||m===0?" ’"+String(d.getFullYear()).slice(2):""}</text>`}
+  L.forEach((l,li)=>{const {top,h}=Y[li];svg+=`<rect x="0" y="${top}" width="${W}" height="${h-2}" fill="currentColor" fill-opacity="${li%2?0:.035}"/><text class="lane-lbl" x="12" y="${top+RH/2+5}">${esc(ico(l.c))} ${esc(l.c)}</text>`;
+    const cy=top+RH/2+1;
+    for(const {t,i,x1,x2,r} of l.bars){const by=top+RH*(r+1)+2,w=x2-x1;svg+=`<g data-a="editTl" data-i="${i}" data-tip="${esc(fmt(t.date))} → ${esc(fmt(t.end))}: ${esc(t.title)}" style="cursor:pointer"><rect x="${x1}" y="${by}" width="${w}" height="${RH-6}" rx="6" fill="${catVar(l.c)}" fill-opacity="${t.done?.25:.88}"/><text x="${x1+8}" y="${by+RH/2+1}" style="fill:${t.done?"var(--mute)":"#fff"};font-weight:600;font-size:11.5px" ${w<60?`dx="${w}"`:""}>${esc(t.title.length*6.6>w-12&&w<200?t.title.slice(0,Math.max(4,Math.floor((w-16)/6.6)))+"…":t.title)}</text></g>`}
+    for(const [t,i] of l.dots){const x=X(parseD(t.date));svg+=`<circle data-a="editTl" data-i="${i}" data-tip="${esc(fmt(t.date))}: ${esc(t.title)}" cx="${x}" cy="${cy}" r="7" fill="${t.done?"var(--panel)":catVar(l.c)}" stroke="${catVar(l.c)}" stroke-width="2.5"/>`}});
+  const tx=X(parseD(todayStr()));svg+=`<line x1="${tx}" x2="${tx}" y1="20" y2="${Hh-16}" stroke="var(--brick)" stroke-width="2" stroke-dasharray="4 3"/><text x="${tx+4}" y="${Hh-4}" style="fill:var(--brick);font-weight:700">today</text>`;
+  const edx=X(parseD(ED));svg+=`<line x1="${edx}" x2="${edx}" y1="20" y2="${Hh-16}" stroke="var(--ink)" stroke-width="2"/><text x="${edx+4}" y="${Hh-4}" style="fill:var(--ink);font-weight:700">ED submit</text></svg>`;
   let list="",m="";for(const [t,i] of items){const mm=t.date.slice(0,7);if(mm!==m){m=mm;const d=parseD(t.date);list+=`<div class="mgrp">${MON[d.getMonth()]} ${d.getFullYear()}</div>`}list+=nuItem(t,i)}
   const done=D.timeline.filter(t=>t.done).length;
-  return `<div class="row sp"><div><h1>Roadmap</h1><p class="mute">Everything from now to decisions in 2028. Tap a dot to open it. Dates marked "check" are typical; confirm when schools post the 2027–28 cycle.</p></div>${ring(done/Math.max(1,D.timeline.length),70,8,"var(--ok)",`${done}/${D.timeline.length}`)}</div>
+  return `<div class="row sp"><div><h1>Roadmap</h1><p class="mute">Everything from now to decisions in 2028. Bars are stretches of work, dots are one-day deadlines. Tap any of them to edit. To make a bar, give an item an end date. Dates marked "check" are typical; confirm when schools post the 2027–28 cycle.</p></div>${ring(done/Math.max(1,D.timeline.length),70,8,"var(--ok)",`${done}/${D.timeline.length}`)}</div>
   ${chips("tlF",tlFilter,cats,true)}<div class="rm">${svg}</div>
-  <div class="row" style="margin:16px 0 4px"><button class="btn pri" data-a="addTl">+ Add milestone</button><button class="btn" data-a="tlMode">${tlList?"Hide list":"Show as list"}</button></div>
-  ${tlList?list:`<h2>Next 5</h2>${items.filter(([t])=>!t.done&&daysTo(t.date)>=0).slice(0,5).map(([t,i])=>nuItem(t,i)).join("")}`}`;
+  <div class="row" style="margin:16px 0 4px"><button class="btn pri" data-a="addTl">+ Add bar or milestone</button><button class="btn" data-a="tlMode">${tlList?"Hide list":"Show as list"}</button></div>
+  ${tlList?list:`<h2>Happening now and next</h2>${items.filter(([t])=>!t.done&&(t.end?daysTo(t.end)>=0:daysTo(t.date)>=0)).slice(0,8).map(([t,i])=>nuItem(t,i)).join("")}`}`;
 };
 const GP={"Idea":0,"Not started":0,"Planned":.25,"In progress":.6,"Done":1};
 const GSTEPS=["Not started","Planned","In progress","Done"];
